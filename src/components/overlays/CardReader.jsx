@@ -24,10 +24,10 @@ const ShareIcon = () => (
    scaled as a whole on small screens, so the measure holds on every phone.
    splitByChars is only the first-render fallback until that measure runs. */
 
-// Fallback sizes: a page with an image keeps the top half for text.
-const CHARS = 220;
-const CHARS_NO_IMG = 440;
-// Share of a page's text height left to text when the page has an image.
+// Fallback page size until the measure runs (description images get their own page).
+const CHARS = 440;
+// Share of a page's text height left to text when the image sits below it
+// (This Gets You's first page).
 const IMG_TEXT_SHARE = 0.5;
 // Gap kept between the last line and the pagination dots, in px.
 const TEXT_SAFETY_PX = 4;
@@ -44,11 +44,11 @@ function preferredBreak(head) {
     return sentence >= min ? sentence : -1;
 }
 
-function splitByChars(text, hasImgAt) {
+function splitByChars(text) {
     const pages = [];
-    let rem = text, idx = 1;
+    let rem = text;
     while (rem) {
-        const limit = hasImgAt(idx) ? CHARS : CHARS_NO_IMG;
+        const limit = CHARS;
         let cut = rem.length;
         if (rem.length > limit) {
             const head = rem.substring(0, limit);
@@ -58,7 +58,6 @@ function splitByChars(text, hasImgAt) {
         }
         pages.push(rem.substring(0, cut).trim());
         rem = rem.substring(cut).trim();
-        idx++;
     }
     return pages;
 }
@@ -97,8 +96,9 @@ function splitByHeight(text, budgetAt, measure) {
 const SECTIONS = ['thisgetsyou', 'description', 'keepinmind'];
 const SECTION_LABELS = { thisgetsyou: 'This Gets You', keepinmind: 'Keep In Mind' };
 
-// Image of page `page` (1-based) of a section: This Gets You's first page uses
-// cardImages[0], description page i uses cardImages[i]; Keep In Mind has none.
+// Image of text page `page` (1-based) of a section: This Gets You's first page
+// shows cardImages[0] below its text; description page i is followed by a page
+// of its own showing cardImages[i]; Keep In Mind has none.
 function sectionImage(type, page, cardImages) {
     const at = (i) => cardImages[i]?.trim() || null;
     if (type === 'thisgetsyou') return page === 1 ? at(0) : null;
@@ -117,10 +117,13 @@ function generateCards(property, measured) {
         const text = (property?.[type] || '').trim();
         if (!text) continue;
         const pages = measured?.[type]
-            ?? (type === 'description'
-                ? splitByChars(text, (i) => !!sectionImage(type, i, cardImages))
-                : [text]);
-        pages.forEach((t, i) => cards.push({ type, text: t, img: sectionImage(type, i + 1, cardImages) }));
+            ?? (type === 'description' ? splitByChars(text) : [text]);
+        pages.forEach((t, i) => {
+            const img = sectionImage(type, i + 1, cardImages);
+            if (type === 'thisgetsyou') { cards.push({ type, text: t, img }); return; }
+            cards.push({ type, text: t, img: null });
+            if (img) cards.push({ type: 'image', text: '', img });
+        });
     }
 
     if (cards.length === 0) {
@@ -172,7 +175,8 @@ const CardReader = forwardRef(({
                 label.style.display = SECTION_LABELS[type] ? '' : 'none';
                 body.className = `cr-body cr-body--${type}`;
                 const measure = (t) => { body.textContent = t; return col.offsetHeight; };
-                const budgetAt = (page) => sectionImage(type, page, cardImages) ? full * IMG_TEXT_SHARE : full;
+                const budgetAt = (page) => type === 'thisgetsyou' && sectionImage(type, page, cardImages)
+                    ? full * IMG_TEXT_SHARE : full;
                 result[type] = splitByHeight(text, budgetAt, measure);
             });
             setMeasured(result);
@@ -386,15 +390,15 @@ const CardReader = forwardRef(({
                             onMouseLeave={onDragEnd}
                         >
                             {pageCards.map((card, i) => (
-                                <div key={captureIndex ?? i} className="cr-page">
-                                    <div className="cr-page-text">
+                                <div key={captureIndex ?? i} className={`cr-page${card.type === 'image' ? ' cr-page--img' : ''}`}>
+                                    {card.type !== 'image' && <div className="cr-page-text">
                                         {(card.type === 'thisgetsyou' || card.type === 'keepinmind') && (
                                             <span className="cr-section-label">
                                                 {card.type === 'thisgetsyou' ? 'This Gets You' : 'Keep In Mind'}
                                             </span>
                                         )}
                                         <p className={`cr-body cr-body--${card.type}`}>{card.text}</p>
-                                    </div>
+                                    </div>}
                                     {card.img && (
                                         <div className="cr-page-img">
                                             <img src={card.img} alt="" className="cr-float-img" />
