@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { FiX, FiUser, FiEdit2, FiChevronLeft, FiChevronDown } from 'react-icons/fi'
+import ModalTopClose from '../shared/ModalTopClose'
 import { MdAccountCircle } from 'react-icons/md'
 import './EditProfileModal.css'
 import { databases, DATABASE_ID, AGENTS_COLLECTION_ID } from '../../lib/appwrite.js'
@@ -213,7 +214,8 @@ const EditProfileModal = ({ agentId, onClose, onBack, onSaved }) => {
     return (
         <div className="epm-overlay" onClick={onClose}>
             <EpmSvgDefs />
-            <div className="epm-panel" onClick={e => e.stopPropagation()}>
+            <ModalTopClose onClose={onClose}>
+            <div className="epm-panel">
                 <div className="epm-scroll">
                     <div className="epm-header-bar">
                         <button className="epm-back-btn" onClick={onBack || onClose} aria-label="Back">
@@ -380,6 +382,7 @@ const EditProfileModal = ({ agentId, onClose, onBack, onSaved }) => {
                     )}
                 </div>
             </div>
+            </ModalTopClose>
 
             {countryPickerOpen && (
                 <div className="epm-country-overlay" onClick={e => { e.stopPropagation(); setCountryPickerOpen(false); }}>

@@ -1,0 +1,28 @@
+/* See ModalTopClose.jsx. Button styled like CardHome's .pm-ctrl-btn.pm-ctrl-close. */
+.mtc-wrap {
+    /* Full width, as the panels size themselves in % of the overlay
+       (width: 100%; max-width: …). Clicks on the empty sides still reach the
+       overlay behind (which closes the modal); only the button and the panel
+       catch them. */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+}
+.mtc-wrap > * { pointer-events: auto; }
+.mtc-btn {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: rgb(241, 244, 255);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* The panel: its own max-height (88-90vh) minus the button and the gap. */
+.mtc-wrap > :last-child { max-height: calc(88vh - 52px); }

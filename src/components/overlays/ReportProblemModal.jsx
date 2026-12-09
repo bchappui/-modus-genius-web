@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { FiX } from 'react-icons/fi'
+import { FiChevronLeft } from 'react-icons/fi'
+import ModalTopClose from '../shared/ModalTopClose'
 import { MdFlag } from 'react-icons/md'
 import './ReportProblemModal.css'
 
@@ -21,7 +22,7 @@ const RpmSvgDefs = () => (
 // => {}}), so there's no reference behavior to mirror here — this mails the
 // report the same way CreateModal already mails a card proposal, since this
 // app has no backend endpoint of its own to send it through.
-const ReportProblemModal = ({ agentName, agentEmail, onClose }) => {
+const ReportProblemModal = ({ agentName, agentEmail, onClose, onCloseAll }) => {
     const [description, setDescription] = useState('');
     const [error, setError] = useState('');
     const [sent, setSent] = useState(false);
@@ -45,11 +46,12 @@ const ReportProblemModal = ({ agentName, agentEmail, onClose }) => {
     return (
         <div className="rpm-overlay" onClick={onClose}>
             <RpmSvgDefs />
-            <div className="rpm-panel" onClick={e => e.stopPropagation()}>
+            <ModalTopClose onClose={onCloseAll ?? onClose}>
+            <div className="rpm-panel">
                 <div className="rpm-scroll">
                     <div className="rpm-header-bar">
-                        <button className="rpm-close-btn" onClick={onClose} aria-label="Close">
-                            <FiX size={22} color="rgb(137,162,189)" />
+                        <button className="rpm-close-btn" onClick={onClose} aria-label="Back">
+                            <FiChevronLeft size={24} color="rgb(137,162,189)" />
                         </button>
                         <div className="rpm-header-title">
                             <MdFlag size={20} style={{ fill: 'url(#rpm-g-gold) rgb(201,151,44)' }} />
@@ -81,6 +83,7 @@ const ReportProblemModal = ({ agentName, agentEmail, onClose }) => {
                     )}
                 </div>
             </div>
+            </ModalTopClose>
         </div>
     );
 };

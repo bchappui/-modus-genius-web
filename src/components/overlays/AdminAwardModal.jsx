@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { FiX, FiCheck, FiSearch } from 'react-icons/fi'
+import { FiX, FiCheck, FiSearch, FiChevronLeft } from 'react-icons/fi'
+import ModalTopClose from '../shared/ModalTopClose'
 import { MdAdminPanelSettings } from 'react-icons/md'
 import './AdminAwardModal.css'
 import { searchAgentsByName } from '../../lib/agents.js'
@@ -23,7 +24,7 @@ const AawSvgDefs = () => (
 // by name, multi-select, pick hearts or stars, pick an amount, award to
 // every selected agent, show a per-agent result. Admin-only — the caller
 // (AccountMenuModal) already gates this behind authEmail === ADMIN_EMAIL.
-const AdminAwardModal = ({ onClose }) => {
+const AdminAwardModal = ({ onClose, onCloseAll }) => {
     const [searchQuery, setSearchQuery] = useState('');
     const [searchResults, setSearchResults] = useState([]);
     const [searching, setSearching] = useState(false);
@@ -74,11 +75,12 @@ const AdminAwardModal = ({ onClose }) => {
     return (
         <div className="aaw-overlay" onClick={onClose}>
             <AawSvgDefs />
-            <div className="aaw-panel" onClick={e => e.stopPropagation()}>
+            <ModalTopClose onClose={onCloseAll ?? onClose}>
+            <div className="aaw-panel">
                 <div className="aaw-scroll">
                     <div className="aaw-header-bar">
-                        <button className="aaw-close-btn" onClick={onClose} aria-label="Close">
-                            <FiX size={22} color="rgb(137,162,189)" />
+                        <button className="aaw-close-btn" onClick={onClose} aria-label="Back">
+                            <FiChevronLeft size={24} color="rgb(137,162,189)" />
                         </button>
                         <div className="aaw-header-title">
                             <MdAdminPanelSettings size={22} style={{ fill: 'url(#aaw-g-gold) rgb(201,151,44)' }} />
@@ -186,6 +188,7 @@ const AdminAwardModal = ({ onClose }) => {
                     )}
                 </div>
             </div>
+            </ModalTopClose>
         </div>
     );
 };

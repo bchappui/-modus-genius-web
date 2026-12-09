@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import './CardHome.css'
 import './AgentProfileCard.css'
 import './AccountMenuModal.css'
-import { FiX, FiEye } from 'react-icons/fi'
+import { FiEye } from 'react-icons/fi'
 import {
     MdAccountCircle, MdBookmark, MdFormatQuote, MdWorkspacePremium,
     MdFlag, MdAdminPanelSettings, MdLogout, MdChevronRight,
@@ -11,6 +11,7 @@ import { IoNotificationsOutline } from 'react-icons/io5'
 import { BsPersonVcard } from 'react-icons/bs'
 import { FaThemeco } from 'react-icons/fa6'
 import AgentProfileCard from './AgentProfileCard.jsx'
+import ModalTopClose from '../shared/ModalTopClose'
 import BadgesModal from './BadgesModal.jsx'
 import AdminAwardModal from './AdminAwardModal.jsx'
 import ReportProblemModal from './ReportProblemModal.jsx'
@@ -112,12 +113,8 @@ const AccountMenuModal = ({ agentId, authEmail, onClose, onEditProfile, onShowFa
     return (
         <>
             <div className="amm-overlay" onClick={onClose}>
-                <div className="amm-panel" onClick={e => e.stopPropagation()}>
-                    <div className="amm-close-row">
-                        <button className="amm-close-btn" onClick={onClose} aria-label="Close">
-                            <FiX size={22} color="rgb(137,162,189)" />
-                        </button>
-                    </div>
+                <ModalTopClose onClose={onClose}>
+                <div className="amm-panel">
 
                     <div className="amm-scroll">
                         <ProfileBanner agent={agent} onAvatarClick={() => setViewProfileOpen(true)} />
@@ -202,7 +199,8 @@ const AccountMenuModal = ({ agentId, authEmail, onClose, onEditProfile, onShowFa
                             />
                         </div>
                     </div>
-                </div>
+                </div>{/* end amm-panel */}
+                </ModalTopClose>
             </div>
 
             {viewProfileOpen && (
@@ -216,11 +214,11 @@ const AccountMenuModal = ({ agentId, authEmail, onClose, onEditProfile, onShowFa
             )}
 
             {badgesOpen && (
-                <BadgesModal agentId={agentId} onClose={() => setBadgesOpen(false)} />
+                <BadgesModal agentId={agentId} onClose={() => setBadgesOpen(false)} onCloseAll={onClose} />
             )}
 
             {adminAwardOpen && (
-                <AdminAwardModal onClose={() => setAdminAwardOpen(false)} />
+                <AdminAwardModal onClose={() => setAdminAwardOpen(false)} onCloseAll={onClose} />
             )}
 
             {reportProblemOpen && (
@@ -228,6 +226,7 @@ const AccountMenuModal = ({ agentId, authEmail, onClose, onEditProfile, onShowFa
                     agentName={agent ? `${agent.name || ''} ${agent.surname || ''}`.trim() : ''}
                     agentEmail={authEmail}
                     onClose={() => setReportProblemOpen(false)}
+                    onCloseAll={onClose}
                 />
             )}
         </>

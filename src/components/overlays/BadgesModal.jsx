@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { FiX, FiPlus, FiMinus } from 'react-icons/fi'
+import { FiPlus, FiMinus, FiChevronLeft } from 'react-icons/fi'
+import ModalTopClose from '../shared/ModalTopClose'
 import { MdWorkspacePremium } from 'react-icons/md'
 import './BadgesModal.css'
 import { getBadgesByUser, getDisplayedBadges, addDisplayedBadge, removeDisplayedBadge } from '../../lib/agents.js'
@@ -22,7 +23,7 @@ const BdmSvgDefs = () => (
 // Mirrors modus_genius/app/(root)/profile/badges.tsx: every badge the agent
 // has earned, in a 2-column grid, each with an add/remove control that pins
 // up to 3 of them to displayedBadges (the ones shown on their profile card).
-const BadgesModal = ({ agentId, onClose }) => {
+const BadgesModal = ({ agentId, onClose, onCloseAll }) => {
     const [badges, setBadges] = useState([]);
     const [loading, setLoading] = useState(true);
     const [displayedBadgeIds, setDisplayedBadgeIds] = useState([]);
@@ -78,11 +79,12 @@ const BadgesModal = ({ agentId, onClose }) => {
     return (
         <div className="bdm-overlay" onClick={onClose}>
             <BdmSvgDefs />
-            <div className="bdm-panel" onClick={e => e.stopPropagation()}>
+            <ModalTopClose onClose={onCloseAll ?? onClose}>
+            <div className="bdm-panel">
                 <div className="bdm-scroll">
                     <div className="bdm-header-bar">
-                        <button className="bdm-close-btn" onClick={onClose} aria-label="Close">
-                            <FiX size={22} color="rgb(137,162,189)" />
+                        <button className="bdm-close-btn" onClick={onClose} aria-label="Back">
+                            <FiChevronLeft size={24} color="rgb(137,162,189)" />
                         </button>
                         <div className="bdm-header-title">
                             <MdWorkspacePremium size={22} style={{ fill: 'url(#bdm-g-gold) rgb(201,151,44)' }} />
@@ -130,6 +132,7 @@ const BadgesModal = ({ agentId, onClose }) => {
                     )}
                 </div>
             </div>
+            </ModalTopClose>
         </div>
     );
 };

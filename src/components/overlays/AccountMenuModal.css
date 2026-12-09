@@ -14,30 +14,13 @@
 
 .amm-panel {
     width: 390px;
-    max-height: 88vh;
+    max-height: 88vh; /* lowered by ModalTopClose for its button */
     background: rgb(231, 236, 255);
     border-radius: 16px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
-}
-
-.amm-close-row {
-    display: flex;
-    padding: 14px 0 0 14px;
-}
-
-.amm-close-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 16px;
-    background: rgb(241, 244, 255);
-    border: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
 }
 
 .amm-scroll {
