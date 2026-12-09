@@ -6,6 +6,7 @@ import TopNav from '../shared/TopNav.jsx'
 import './ExplorePage.css'
 import './HomePage.css'
 import './QuotesPage.css'
+import Tilt from '../shared/Tilt'
 
 const MEDALLION_URL = 'https://fra.cloud.appwrite.io/v1/storage/buckets/6954052f00084044b871/files/6a465c42001e90b9a93c/view?project=693e8acd001582e2562a';
 
@@ -109,9 +110,9 @@ const QuotesPage = ({
                     ) : (
                         <div className="ep-results-grid">
                             {quotes.map(quote => (
-                                <button
+                                <Tilt as="button" max={8}
                                     key={quote.$id}
-                                    className="hp-hashtag-item"
+                                    className="tilt--thumb hp-hashtag-item"
                                     onClick={() => onSelectQuote(quote)}
                                 >
                                     <img src={quote.image || '/no-movie.png'} alt="" className="hp-hashtag-img" />
@@ -119,7 +120,7 @@ const QuotesPage = ({
                                     <span className="hp-hashtag-name">
                                         {quote.author}{quote.surname ? ` ${quote.surname}` : ''}
                                     </span>
-                                </button>
+                                </Tilt>
                             ))}
                         </div>
                     )}

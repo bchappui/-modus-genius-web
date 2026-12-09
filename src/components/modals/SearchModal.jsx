@@ -2,6 +2,7 @@ import React from 'react'
 import { FiX, FiSearch } from 'react-icons/fi'
 import Spinner from '../shared/Spinner.jsx'
 import './SearchModal.css'
+import Tilt from '../shared/Tilt'
 
 // Mirrors CreateModal's gloss header-bar/gradient-title styling so the
 // search modal matches the rest of this app's overlay design language.
@@ -46,15 +47,15 @@ const SearchModal = ({ searchTerm, onSearchChange, movieList, isLoading, errorMe
                                 ) : (
                                     <div className="sem-cards-grid">
                                         {movieList.map(property => (
-                                            <button
+                                            <Tilt as="button" max={8}
                                                 key={property.$id}
-                                                className="sem-card-item"
+                                                className="tilt--thumb sem-card-item"
                                                 onClick={() => { onSelectProperty(property); onClose(); }}
                                             >
                                                 <img src={property.background || '/no-movie.png'} alt="" className="sem-card-img" />
                                                 <div className="sem-card-overlay" />
                                                 <span className="sem-card-name">{property.name}</span>
-                                            </button>
+                                            </Tilt>
                                         ))}
                                     </div>
                                 )}

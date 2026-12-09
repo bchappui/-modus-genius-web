@@ -17,6 +17,7 @@ import { getPropertiesByIds, getPropertiesByAgent } from '../../lib/properties.j
 import { CATEGORY_IMAGE_ID, CATEGORY_SHORT_ROLE } from '../../lib/categories.js'
 import { getFileViewUrl } from '../../lib/agents.js'
 import { getTier } from '../../lib/membership.js'
+import Tilt from '../shared/Tilt'
 
 /* MCIcons "share" — curved right-arrow, same glyph reused across this app's overlays.
    Color matches CardReader's .cr-heart/.cr-comment default (inactive) state,
@@ -340,11 +341,11 @@ const PropertyGrid = ({ properties, emptyText }) => {
     return (
         <div className="apc-rc-grid">
             {properties.map(property => (
-                <button key={property.$id} className="apc-rc-grid-item" onClick={() => openProperty(property.$id)}>
+                <Tilt as="button" max={8} key={property.$id} className="tilt--thumb apc-rc-grid-item" onClick={() => openProperty(property.$id)}>
                     <img src={property.background || '/no-movie.png'} alt="" className="apc-rc-grid-img" />
                     <div className="apc-rc-grid-overlay" />
                     <span className="apc-rc-grid-name">{property.name}</span>
-                </button>
+                </Tilt>
             ))}
         </div>
     );

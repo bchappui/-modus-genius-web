@@ -12,6 +12,7 @@ import CreateModal from '../modals/CreateModal.jsx'
 import TopNav from '../shared/TopNav.jsx'
 import './ExplorePage.css'
 import './HomePage.css'
+import Tilt from '../shared/Tilt'
 
 const MEDALLION_URL = 'https://fra.cloud.appwrite.io/v1/storage/buckets/6954052f00084044b871/files/6a465c42001e90b9a93c/view?project=693e8acd001582e2562a';
 const CIRCLE_TEXT = 'YOUR EXPERTISE  •  OUR COLLECTION  •  ';
@@ -73,20 +74,20 @@ const CarouselSection = ({ title, items, loading, showNumbers, onSelectProperty 
                             items.map((property, i) => (
                                 <button key={property.$id} className="hp-top10-item" onClick={() => onSelectProperty(property)}>
                                     <span className="hp-top10-rank">{i + 1}</span>
-                                    <span className="hp-top10-card">
+                                    <Tilt as="span" max={8} className="tilt--thumb hp-top10-card">
                                         <img src={property.background || '/no-movie.png'} alt="" className="hp-top10-img" />
                                         <span className="hp-hashtag-overlay" />
                                         <span className="hp-hashtag-name">{property.name}</span>
-                                    </span>
+                                    </Tilt>
                                 </button>
                             ))
                         ) : (
                             items.map(property => (
-                                <button key={property.$id} className="hp-hashtag-item" onClick={() => onSelectProperty(property)}>
+                                <Tilt as="button" max={8} key={property.$id} className="tilt--thumb hp-hashtag-item" onClick={() => onSelectProperty(property)}>
                                     <img src={property.background || '/no-movie.png'} alt="" className="hp-hashtag-img" />
                                     <div className="hp-hashtag-overlay" />
                                     <span className="hp-hashtag-name">{property.name}</span>
-                                </button>
+                                </Tilt>
                             ))
                         )}
                     </div>

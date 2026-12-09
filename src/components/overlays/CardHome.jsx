@@ -11,6 +11,7 @@ import ShareModal from '../modals/ShareModal'
 import AgentProfileCard from './AgentProfileCard'
 import Spinner from '../shared/Spinner'
 import { captureNode, downloadDataUrl } from '../../lib/domCapture.js'
+import Tilt from '../shared/Tilt'
 
 /* MCIcons "share" — curved right-arrow (not the 3-node Android variant) */
 const MciShare = () => (
@@ -199,6 +200,7 @@ const CardHome = ({
                     </button>
                 </div>
 
+                <Tilt className="tilt--card">
                 {/* ── OUTER CARD ── */}
                 <div className="pm-card-outer" ref={cardOuterRef}>
                     <div className="pm-outer-gradient" />
@@ -418,6 +420,7 @@ const CardHome = ({
 
                     </div>{/* end pm-card-inner */}
                 </div>{/* end pm-card-outer */}
+                </Tilt>
             </div>
         </div>
 

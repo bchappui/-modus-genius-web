@@ -1,0 +1,34 @@
+/* See Tilt.jsx. Elements using it must not set their own `transform`. */
+.tilt {
+    transform: perspective(var(--tilt-persp, 900px)) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+    transition: transform 0.5s ease-out;
+}
+.tilt[data-tilting] { transition: transform 0.1s linear; }
+/* Full-size cards (CardHome, CardReader). */
+.tilt--card { position: relative; border-radius: 10px; }
+/* Card thumbnails: smaller, so a closer perspective reads better. */
+.tilt--thumb { --tilt-persp: 500px; }
+
+.tilt-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+    mix-blend-mode: soft-light;
+    background:
+        radial-gradient(circle at var(--tilt-gx, 50%) var(--tilt-gy, 50%),
+            rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 35%, transparent 60%),
+        linear-gradient(115deg,
+            transparent calc(var(--tilt-gx, 50%) - 30%),
+            rgba(255, 255, 255, 0.25) var(--tilt-gx, 50%),
+            transparent calc(var(--tilt-gx, 50%) + 30%));
+}
+.tilt[data-tilting] .tilt-shine { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    .tilt { transform: none; transition: none; }
+    .tilt-shine { display: none; }
+}

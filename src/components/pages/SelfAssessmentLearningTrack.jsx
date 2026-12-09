@@ -5,6 +5,7 @@ import { enrichWithAgents } from '../../lib/properties.js'
 import './HomePage.css'
 import { getDeckProgress, markCardRead, unlockAllCards, resetDeckProgress, getCardStates, formatRemaining } from '../../lib/deckProgress.js'
 import UnlockAllCardsModal from '../modals/UnlockAllCardsModal.jsx'
+import Tilt from '../shared/Tilt'
 
 // Diamond marker next to each card name (as on the mock-up): a thick
 // diamond frame, a dark gap, and a solid diamond inside — rainbow when
@@ -206,11 +207,11 @@ const SelfAssessmentLearningTrack = ({ deck, agentId, onOpenCard, onGridViewChan
         return (
             <div className="ep-results-grid sa-deck-grid">
                 {cards.map((card, i) => (
-                    <button key={card.$id} className="hp-hashtag-item" onClick={() => openCard(card, i)}>
+                    <Tilt as="button" max={8} key={card.$id} className="tilt--thumb hp-hashtag-item" onClick={() => openCard(card, i)}>
                         <img src={card.background || '/no-movie.png'} alt="" className="hp-hashtag-img" />
                         <div className="hp-hashtag-overlay" />
                         <span className="hp-hashtag-name">{card.name}</span>
-                    </button>
+                    </Tilt>
                 ))}
             </div>
         );

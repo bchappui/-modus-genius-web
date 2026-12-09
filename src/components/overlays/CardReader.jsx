@@ -4,6 +4,7 @@ import { MdDownload, MdKeyboardArrowLeft, MdKeyboardArrowRight, MdFavorite, MdCh
 import './CardReader.css'
 import CommentsOverlay from './CommentsOverlay'
 import ShareModal from '../modals/ShareModal'
+import Tilt from '../shared/Tilt'
 import { captureNode, downloadDataUrl } from '../../lib/domCapture.js'
 
 const LOGOCENTER_URL = 'https://fra.cloud.appwrite.io/v1/storage/buckets/6954052f00084044b871/files/6a07239d002ed6eff7fc/view?project=693e8acd001582e2562a';
@@ -353,6 +354,7 @@ const CardReader = forwardRef(({
                         <MdKeyboardArrowLeft size={30} color="rgb(137,162,189)" />
                     </button>
 
+                <Tilt className="tilt--card" paused={() => isDragging.current}>
                 {/* ── CHROME OUTER ── */}
                 <div className="cr-outer" ref={outerRef}>
                     <div className="cr-inner">
@@ -475,6 +477,7 @@ const CardReader = forwardRef(({
 
                     </div>{/* end cr-inner */}
                 </div>{/* end cr-outer */}
+                </Tilt>
 
                     <button
                         className="cr-nav-btn"

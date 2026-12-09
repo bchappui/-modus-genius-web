@@ -6,6 +6,7 @@ import SearchModal from '../modals/SearchModal.jsx'
 import TopNav from '../shared/TopNav.jsx'
 import './ExplorePage.css'
 import './HomePage.css'
+import Tilt from '../shared/Tilt'
 
 const MEDALLION_URL = 'https://fra.cloud.appwrite.io/v1/storage/buckets/6954052f00084044b871/files/6a465c42001e90b9a93c/view?project=693e8acd001582e2562a';
 
@@ -112,15 +113,15 @@ const ExplorePage = ({
                             ) : (
                                 <div className="ep-results-grid">
                                     {movieList.map(property => (
-                                        <button
+                                        <Tilt as="button" max={8}
                                             key={property.$id}
-                                            className="hp-hashtag-item"
+                                            className="tilt--thumb hp-hashtag-item"
                                             onClick={() => onSelectProperty(property)}
                                         >
                                             <img src={property.background || '/no-movie.png'} alt="" className="hp-hashtag-img" />
                                             <div className="hp-hashtag-overlay" />
                                             <span className="hp-hashtag-name">{property.name}</span>
-                                        </button>
+                                        </Tilt>
                                     ))}
                                 </div>
                             )}
