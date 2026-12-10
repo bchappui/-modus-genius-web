@@ -5,7 +5,36 @@ const client = new Client()
     .setProject(import.meta.env.VITE_APPWRITE_PROJECT_ID);
 
 export { client };
-export const databases = new Databases(client);
+
+// Some file links stored in documents were copied from the Appwrite console
+// and carry `mode=admin`. Appwrite answers those with 403 unless the browser
+// is logged into the console, so visitors saw no image and card downloads
+// (html-to-image re-fetches every image) failed. Every document read through
+// `databases` gets those links back without `mode=admin`.
+function cleanFileUrls(value) {
+    if (typeof value === 'string') {
+        if (!value.includes('mode=admin') || !value.includes('/storage/buckets/')) return value;
+        try {
+            const url = new URL(value);
+            url.searchParams.delete('mode');
+            return url.href;
+        } catch {
+            return value;
+        }
+    }
+    if (Array.isArray(value)) return value.map(cleanFileUrls);
+    if (value && typeof value === 'object') {
+        for (const key of Object.keys(value)) value[key] = cleanFileUrls(value[key]);
+    }
+    return value;
+}
+
+class CleanDatabases extends Databases {
+    async getDocument(...args) { return cleanFileUrls(await super.getDocument(...args)); }
+    async listDocuments(...args) { return cleanFileUrls(await super.listDocuments(...args)); }
+}
+
+export const databases = new CleanDatabases(client);
 export const account = new Account(client);
 export const storage = new Storage(client);
 export { OAuthProvider };
