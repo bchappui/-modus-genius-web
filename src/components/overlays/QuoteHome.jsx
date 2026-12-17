@@ -7,6 +7,7 @@ import QuoteCommentsOverlay from './QuoteCommentsOverlay'
 import ShareModal from '../modals/ShareModal'
 import Spinner from '../shared/Spinner'
 import { captureNode, downloadDataUrl } from '../../lib/domCapture.js'
+import Tilt from '../shared/Tilt'
 
 /* MCIcons "share" — curved right-arrow (not the 3-node Android variant) */
 const MciShare = () => (
@@ -104,6 +105,7 @@ const QuoteHome = ({
                 </div>
 
                 {/* ── OUTER CARD — same shell as CardHome, 330×587 ── */}
+                <Tilt className="tilt--card">
                 <div className="pm-card-outer" ref={cardOuterRef}>
                     <div className="pm-outer-gradient" />
                     <div className="pm-outer-fill" />
@@ -161,7 +163,8 @@ const QuoteHome = ({
                         </div>
 
                     </div>
-                </div>
+                </div>{/* end pm-card-outer */}
+                </Tilt>
             </div>
         </div>
 
