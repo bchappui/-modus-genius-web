@@ -117,7 +117,7 @@ const QuotesPage = ({
                                 >
                                     <img src={quote.image || '/no-movie.png'} alt="" className="hp-hashtag-img" />
                                     <div className="hp-hashtag-overlay" />
-                                    <span className="hp-hashtag-name">
+                                    <span className="hp-hashtag-name qp-author-name">
                                         {quote.author}{quote.surname ? ` ${quote.surname}` : ''}
                                     </span>
                                 </Tilt>

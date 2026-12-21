@@ -22,3 +22,27 @@
     border-color: rgba(230, 175, 90, 0.6);
     color: rgb(230, 175, 90);
 }
+
+/* Author name on a quote thumbnail: same signature-and-gold look as the
+   author on the opened quote card (QuoteHome .qc-author-name). */
+.hp-hashtag-name.qp-author-name {
+    font-family: 'GoldenSignature', cursive;
+    font-size: 30px;
+    font-weight: normal;
+    text-transform: capitalize;
+    line-height: 1.1;
+    /* One line only: a long name ends with "…" instead of wrapping. The
+       padding keeps the signature's loops and tails from being cut off. */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 4px 2px 6px;
+    background: linear-gradient(180deg, rgb(255,232,160) 0%, rgb(242,196,96) 42%, rgb(200,144,44) 62%, rgb(234,186,92) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 1px 0 rgba(80,48,0,0.95)) drop-shadow(0 2px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(0,0,0,0.6));
+}
+@media (max-width: 640px) {
+    .hp-hashtag-name.qp-author-name { font-size: 24px; }
+}

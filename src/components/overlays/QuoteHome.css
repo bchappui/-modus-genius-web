@@ -8,23 +8,18 @@
     src: url('../../assets/fonts/fairfaxstation.ttf') format('truetype');
 }
 
-/* Same icon font quotes/[id].tsx uses for its two big decorative quote marks
-   (Fontisto "quote-a-right"/"quote-a-left", glyphs 0xE9C1/0xE9C0). */
-@font-face {
-    font-family: 'Fontisto';
-    src: url('../../assets/fonts/Fontisto.ttf') format('truetype');
-}
 
 /* ══ FULL-BLEED IMAGE + OVERLAYS (quote card has no bottom agent section,
    so unlike pm-bg-img/pm-main-overlay/pm-shimmer it goes edge-to-edge) ══ */
-/* Same pale periwinkle as the card's top "MODUS GENIUS" strip (--bg in
-   CardHome.css), thinner, framing the other 3 edges of the card. */
+/* Thin gold frame on all 4 edges, the same gold as the quote text; the top
+   edge replaces the old band behind "MODUS GENIUS". */
 .qc-frame {
-    border-left: 2px solid rgb(241, 244, 255);
-    border-right: 2px solid rgb(241, 244, 255);
-    border-bottom: 2px solid rgb(241, 244, 255);
+    border: 2px solid rgb(226, 178, 80);
     box-sizing: border-box;
 }
+/* Gold only: drop the shell's pale inner ring and pale halo. */
+.pm-card-inner.qc-frame { box-shadow: none; }
+.pm-card-outer.qc-card-outer { box-shadow: 0 0 18px 4px rgba(226, 178, 80, 0.55); }
 
 .qc-bg-img {
     position: absolute;
@@ -41,10 +36,11 @@
     border-radius: 10px;
     /* The radial layer darkens the middle, where the quote text sits, and
        fades out toward the edges so the photo still shows around it; gold on
-       a bright photo was hard to read on a flat card. */
+       a bright photo was hard to read on a flat card. A charcoal grey-black
+       instead of pure black, softer behind the gold. */
     background:
-        radial-gradient(ellipse 65% 40% at 50% 52%, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.18) 60%, transparent 100%),
-        linear-gradient(135deg, black 0%, rgba(0,0,0,0.2) 50%, black 100%);
+        radial-gradient(ellipse 70% 32% at 50% 32%, rgba(18,18,20,0.32) 0%, rgba(18,18,20,0.18) 60%, transparent 100%),
+        linear-gradient(135deg, rgb(18,18,20) 0%, rgba(18,18,20,0.2) 50%, rgb(18,18,20) 100%);
 }
 
 .qc-level-img {
@@ -68,7 +64,7 @@
     z-index: 2;
 }
 
-/* ══ TOP: MODUS GENIUS strip + logo + gold line (sits inside .pm-top) ══ */
+/* ══ TOP: MODUS GENIUS strip + logo (sits inside .pm-top) ══ */
 .qc-made-strip {
     position: relative;
     width: 100%;
@@ -79,53 +75,49 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--bg);
-    margin-top: -2px;
+    /* No band behind the gold "MODUS GENIUS" wordmark: it sits straight on
+       the photo. */
+    background: none;
 }
+.qc-made-strip .pm-made-gradient { display: none; }
 .qc-made-img {
     position: relative;
     z-index: 1;
-    height: 12px;
-    width: 120px;
+    height: 9px;
+    width: 90px;
     object-fit: contain;
 }
 
 .qc-logo-row {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;   /* face logo in the top-left corner */
     width: 100%;
+    padding-left: 2px;
+    box-sizing: border-box;
 }
 .qc-logo-img {
-    height: 110px;
-    width: 144px;
+    height: 64px;
+    width: 64px;
     object-fit: contain;
     opacity: 0.35;
-    margin-top: -6px;
+    margin-top: -18px;
 }
 
-.qc-gold-line {
-    position: absolute;
-    top: 11px;
-    left: calc(50% - 125px);
-    width: 250px;
-    height: 3px;
-    z-index: 3;
-    background: var(--gold-fade);
-}
 
 /* ══ MIDDLE: quote text + author signature ══ */
 .qc-middle {
     position: absolute;
+    /* Text stays in the top half of the card, below the logo. */
     top: 0;
-    bottom: 0;
+    bottom: 50%;
     left: 9px;
     right: 9px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding-top: 60px;
+    padding-top: 52px;
     box-sizing: border-box;
     z-index: 1;
 }
@@ -140,49 +132,88 @@
     justify-content: center;
 }
 
+/* Big quote marks behind the text, in the quote's metallic gold, as heavy
+   as possible (bold Georgia) and faded so they stay in the background. */
 .qc-quote-icon {
     position: absolute;
-    font-family: 'Fontisto';
+    z-index: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 900;
     font-style: normal;
-    color: rgba(201, 151, 44, 0.3);
+    font-size: 80px;
     line-height: 1;
+    height: 48px;
+    overflow: visible;
+    pointer-events: none;
+    opacity: 0.25;
+    background: linear-gradient(180deg, rgb(255,232,160) 0%, rgb(242,196,96) 42%, rgb(200,144,44) 62%, rgb(234,186,92) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 1px 0 rgba(80,48,0,0.95)) drop-shadow(0 2px 3px rgba(0,0,0,0.85));
 }
-.qc-quote-icon-left  { top: -50px; left: 10px; font-size: 40px; }
-.qc-quote-icon-right { bottom: -50px; right: 10px; font-size: 40px; }
+.qc-quote-icon-left  { top: -34px; left: -2px; }
+.qc-quote-icon-right { bottom: -30px; right: -2px; }
+.qc-quote-text { position: relative; z-index: 1; }
 
 .qc-quote-text {
     margin: 0;
     font-family: 'fairfaxstation', Georgia, serif;
-    font-size: 24px;
+    font-size: 19px;
     font-weight: 500;
     text-align: center;
-    line-height: 31px;
+    --qc-line: 24px;
+    line-height: var(--qc-line);
     text-transform: uppercase;
-    background: linear-gradient(105deg, rgb(255,243,205) 0%, rgb(240,196,98) 50%, rgb(255,243,205) 100%);
+    /* Metallic gold, light at the top of each letter and deeper below, like
+       the printed covers. Sized to one line and repeated so every line gets
+       the full sweep rather than one gradient across the whole paragraph. */
+    background: linear-gradient(180deg, rgb(255,232,160) 0%, rgb(242,196,96) 42%, rgb(200,144,44) 62%, rgb(234,186,92) 100%);
+    background-size: 100% var(--qc-line);
+    background-repeat: repeat-y;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     /* Gold gradient text has no fill of its own, so text-shadow would show
        through it — drop-shadow outlines the glyphs instead, lifting them off
        the photo behind. */
-    /* Tight shadow outlines the glyphs; the wide one is a dark halo that
-       keeps them readable over bright parts of the photo. */
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.9)) drop-shadow(0 0 10px rgba(0,0,0,0.85));
+    /* A crisp dark-bronze edge right under the letters gives the engraved
+       look; the softer shadows keep them readable over the photo. */
+    filter: drop-shadow(0 1px 0 rgba(80,48,0,0.95)) drop-shadow(0 2px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(0,0,0,0.6));
 }
+/* Long quotes get smaller type so they still fit in the top half. */
+.qc-quote-text--long { font-size: 16px; --qc-line: 20px; }
 
+/* Thin gold rule under the quote text. */
+.qc-quote-block::after {
+    content: '';
+    display: block;
+    width: 90px;
+    height: 1px;
+    margin-top: 12px;
+    background: rgb(232,186,90);
+    box-shadow: 0 1px 0 rgba(80,48,0,0.9), 0 1px 3px rgba(0,0,0,0.6);
+}
+/* Signature sits in the bottom-right corner, level with the comment button
+   on the left. */
 .qc-author-row {
+    position: absolute;
+    right: 32px;
+    bottom: 12px;
+    max-width: calc(100% - 116px);
+    z-index: 3;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    margin-top: 20px;
 }
 .qc-author-name {
     font-family: 'GoldenSignature', cursive;
-    font-size: 63px;
-    line-height: 60px;
+    font-size: 36px;
+    line-height: 42px;
     text-transform: capitalize;
-    background: linear-gradient(105deg, rgb(255,243,205) 0%, rgb(240,196,98) 50%, rgb(255,243,205) 100%);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 4px;
+    background: linear-gradient(180deg, rgb(255,232,160) 0%, rgb(242,196,96) 42%, rgb(200,144,44) 62%, rgb(234,186,92) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -190,17 +221,18 @@
     /* Gold gradient text has no fill of its own, so text-shadow would show
        through it — drop-shadow outlines the glyphs instead, lifting them off
        the photo behind. */
-    /* Tight shadow outlines the glyphs; the wide one is a dark halo that
-       keeps them readable over bright parts of the photo. */
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.9)) drop-shadow(0 0 10px rgba(0,0,0,0.85));
+    filter: drop-shadow(0 1px 0 rgba(80,48,0,0.95)) drop-shadow(0 2px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(0,0,0,0.6));
 }
 
-/* ══ COMMENT ACTION (bottom center) ══ */
+/* ══ COMMENT ACTION (bottom left) ══ */
+/* Bottom-left corner; the box is the button's own size so the ripple stays
+   centred on it. */
 .qc-actions {
     position: absolute;
     bottom: 20px;
-    left: 0;
-    right: 0;
+    left: 20px;
+    width: 28px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -208,7 +240,7 @@
 }
 
 /* Kept discreet so it doesn't compete with the quote; full strength on hover. */
-.qc-actions { opacity: 0.5; transition: opacity 0.25s ease; }
+.qc-actions { opacity: 0.15; transition: opacity 0.25s ease; }
 .qc-actions:hover, .qc-actions:focus-within { opacity: 1; }
 
 @keyframes qc-ripple {
@@ -217,8 +249,8 @@
 }
 .qc-ripple {
     position: absolute;
-    width: 200px;
-    height: 200px;
+    width: 110px;
+    height: 110px;
     border-radius: 50%;
     border: 2px solid rgb(214, 180, 64);
     opacity: 0.45;
@@ -228,9 +260,9 @@
 
 .qc-comment-btn {
     position: relative;
-    width: 48px;
-    height: 48px;
-    border-radius: 24px;
+    width: 28px;
+    height: 28px;
+    border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.4);
     overflow: hidden;
     padding: 0;
@@ -252,4 +284,17 @@
     background: linear-gradient(150deg,
         rgba(255,245,150,0.55) 0%, transparent 60%
     );
+}
+
+/* Twinkling stars (pm-star in CardHome.css) in metallic gold instead of
+   rainbow. */
+.pm-star.qc-star {
+    /* Same diagonal multi-stop sweep as --rainbow-bright, in golds only. */
+    background: linear-gradient(135deg,
+        rgb(150,95,20)  0%,  rgb(255,240,180) 22%,
+        rgb(226,170,60) 42%, rgb(255,215,110) 60%,
+        rgb(180,120,30) 80%, rgb(255,235,160) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
 }

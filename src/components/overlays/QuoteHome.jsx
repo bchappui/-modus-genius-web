@@ -32,10 +32,26 @@ const SvgDefs = () => (
     </svg>
 );
 
-// Fontisto "quote-a-right" / "quote-a-left" glyphs (0xE9C1 / 0xE9C0) — same
-// icon font quotes/[id].tsx uses for its two big decorative quote marks.
-const QUOTE_ICON_LEFT = '';
-const QUOTE_ICON_RIGHT = '';
+// Twinkling stars down both edges, as on CardHome (pm-star), but gold and
+// spread over the full card height; they keep clear of the face logo
+// (top left), the comment button (bottom left) and the signature (bottom right).
+const STARS = [
+    { x: 290, y:  28, size: 14, delay:  350 },
+    { x:   3, y: 120, size: 18, delay:    0 },
+    { x: 294, y: 118, size: 17, delay:  150 },
+    { x:   6, y: 230, size: 22, delay:  700 },
+    { x: 284, y: 250, size: 19, delay:  500 },
+    { x:  10, y: 340, size: 14, delay:  900 },
+    { x: 292, y: 370, size: 16, delay:  250 },
+    { x:   5, y: 445, size: 18, delay: 1200 },
+    { x: 280, y: 460, size: 17, delay:  600 },
+    { x:  70, y:  60, size: 12, delay: 1100 },
+    { x: 258, y:  58, size: 12, delay:  450 },
+];
+
+// Big decorative quote marks behind the quote text.
+const QUOTE_ICON_LEFT = '“';
+const QUOTE_ICON_RIGHT = '”';
 
 const MADE_STRIP_URL = 'https://fra.cloud.appwrite.io/v1/storage/buckets/6954052f00084044b871/files/6a061ad2000280965062/view?project=693e8acd001582e2562a';
 const LOGO_URL  = 'https://fra.cloud.appwrite.io/v1/storage/buckets/6954052f00084044b871/files/69dbffe2001ba1573ec1/view?project=693e8acd001582e2562a';
@@ -106,7 +122,7 @@ const QuoteHome = ({
 
                 {/* ── OUTER CARD — same shell as CardHome, 330×587 ── */}
                 <Tilt className="tilt--card">
-                <div className="pm-card-outer" ref={cardOuterRef}>
+                <div className="pm-card-outer qc-card-outer" ref={cardOuterRef}>
                     <div className="pm-outer-gradient" />
                     <div className="pm-outer-fill" />
 
@@ -126,7 +142,16 @@ const QuoteHome = ({
                             </div>
                         </div>
 
-                        {/* ══ TOP: strip + logo + gold line ══ */}
+                        {/* ══ TWINKLING GOLD STARS ══ */}
+                        {STARS.map((s, i) => (
+                            <div
+                                key={i}
+                                className="pm-star qc-star"
+                                style={{ left: s.x, top: s.y, fontSize: s.size, animationDelay: `${s.delay}ms` }}
+                            >✦</div>
+                        ))}
+
+                        {/* ══ TOP: strip + logo ══ */}
                         <div className="pm-top">
                             <div className="qc-made-strip">
                                 <div className="pm-made-gradient" />
@@ -135,7 +160,6 @@ const QuoteHome = ({
                             <div className="qc-logo-row">
                                 <img src={LOGO_URL} className="qc-logo-img" alt="" />
                             </div>
-                            <div className="qc-gold-line" />
                         </div>
 
                         {/* ══ MIDDLE: quote + author signature ══ */}
@@ -143,22 +167,24 @@ const QuoteHome = ({
                             <div className="qc-quote-block">
                                 <span className="qc-quote-icon qc-quote-icon-left">{QUOTE_ICON_LEFT}</span>
                                 <span className="qc-quote-icon qc-quote-icon-right">{QUOTE_ICON_RIGHT}</span>
-                                <p className="qc-quote-text">{quote.text}</p>
-                            </div>
-                            <div className="qc-author-row">
-                                <span className="qc-author-name">
-                                    {quote.author}{quote.surname ? ` ${quote.surname}` : ''}
-                                </span>
+                                <p className={`qc-quote-text${(quote.text?.length ?? 0) > 110 ? ' qc-quote-text--long' : ''}`}>{quote.text}</p>
                             </div>
                         </div>
 
-                        {/* ══ COMMENT BUTTON (bottom center) ══ */}
+                        {/* ══ AUTHOR SIGNATURE (bottom right) ══ */}
+                        <div className="qc-author-row">
+                            <span className="qc-author-name">
+                                {quote.author}{quote.surname ? ` ${quote.surname}` : ''}
+                            </span>
+                        </div>
+
+                        {/* ══ COMMENT BUTTON (bottom left) ══ */}
                         <div className="qc-actions">
                             <div className="qc-ripple" />
                             <button className="qc-comment-btn" onClick={() => setCommentsOpen(true)}>
                                 <div className="qc-comment-bg" />
                                 <div className="qc-comment-specular" />
-                                <MdChatBubble size={22} style={{ position: 'relative', zIndex: 1, fill: 'url(#qc-g-gold) rgb(246,207,129)' }} />
+                                <MdChatBubble size={13} style={{ position: 'relative', zIndex: 1, fill: 'url(#qc-g-gold) rgb(246,207,129)' }} />
                             </button>
                         </div>
 
