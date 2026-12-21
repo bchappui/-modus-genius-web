@@ -19,7 +19,15 @@
 }
 /* Gold only: drop the shell's pale inner ring and pale halo. */
 .pm-card-inner.qc-frame { box-shadow: none; }
-.pm-card-outer.qc-card-outer { box-shadow: 0 0 18px 4px rgba(226, 178, 80, 0.55); }
+/* The shell behind the inner card is gold too (not CardHome's pale --bg and
+   its pale gradient layers): in the downloaded image those showed through
+   at the rounded corners, so the gold frame looked broken there. */
+.pm-card-outer.qc-card-outer {
+    background: rgb(226, 178, 80);
+    box-shadow: 0 0 18px 4px rgba(226, 178, 80, 0.55);
+}
+.qc-card-outer .pm-outer-gradient,
+.qc-card-outer .pm-outer-fill { display: none; }
 
 .qc-bg-img {
     position: absolute;
@@ -110,14 +118,14 @@
     position: absolute;
     /* Text stays in the top half of the card, below the logo. */
     top: 0;
-    bottom: 50%;
-    left: 9px;
-    right: 9px;
+    bottom: calc(50% + 20px);
+    left: 26px;
+    right: 26px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding-top: 52px;
+    padding-top: 32px;
     box-sizing: border-box;
     z-index: 1;
 }
@@ -132,36 +140,17 @@
     justify-content: center;
 }
 
-/* Big quote marks behind the text, in the quote's metallic gold, as heavy
-   as possible (bold Georgia) and faded so they stay in the background. */
-.qc-quote-icon {
-    position: absolute;
-    z-index: 0;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-weight: 900;
-    font-style: normal;
-    font-size: 80px;
-    line-height: 1;
-    height: 48px;
-    overflow: visible;
-    pointer-events: none;
-    opacity: 0.25;
-    background: linear-gradient(180deg, rgb(255,232,160) 0%, rgb(242,196,96) 42%, rgb(200,144,44) 62%, rgb(234,186,92) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    filter: drop-shadow(0 1px 0 rgba(80,48,0,0.95)) drop-shadow(0 2px 3px rgba(0,0,0,0.85));
-}
-.qc-quote-icon-left  { top: -34px; left: -2px; }
-.qc-quote-icon-right { bottom: -30px; right: -2px; }
-.qc-quote-text { position: relative; z-index: 1; }
-
 .qc-quote-text {
     margin: 0;
     font-family: 'fairfaxstation', Georgia, serif;
     font-size: 19px;
-    font-weight: 500;
-    text-align: center;
+    font-weight: 800;
+    font-style: italic;
+    /* Italic letters lean past the line's end; the gold is clipped to the
+       element's box, so give the slant room or the last letter is cut. */
+    padding: 0 0.3em;
+    text-align: right;
+    align-self: stretch;
     --qc-line: 24px;
     line-height: var(--qc-line);
     text-transform: uppercase;
@@ -184,13 +173,13 @@
 /* Long quotes get smaller type so they still fit in the top half. */
 .qc-quote-text--long { font-size: 16px; --qc-line: 20px; }
 
-/* Thin gold rule under the quote text. */
-.qc-quote-block::after {
+/* Thin gold rule under the author's name. */
+.qc-author-row::after {
     content: '';
     display: block;
     width: 90px;
     height: 1px;
-    margin-top: 12px;
+    margin-top: -10px;   /* tucked up under the signature's letters */
     background: rgb(232,186,90);
     box-shadow: 0 1px 0 rgba(80,48,0,0.9), 0 1px 3px rgba(0,0,0,0.6);
 }
@@ -203,11 +192,13 @@
     max-width: calc(100% - 116px);
     z-index: 3;
     display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 .qc-author-name {
     font-family: 'GoldenSignature', cursive;
-    font-size: 36px;
-    line-height: 42px;
+    font-size: 42px;
+    line-height: 48px;
     text-transform: capitalize;
     max-width: 100%;
     overflow: hidden;

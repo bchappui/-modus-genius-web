@@ -49,10 +49,6 @@ const STARS = [
     { x: 258, y:  58, size: 12, delay:  450 },
 ];
 
-// Big decorative quote marks behind the quote text.
-const QUOTE_ICON_LEFT = '“';
-const QUOTE_ICON_RIGHT = '”';
-
 const MADE_STRIP_URL = 'https://fra.cloud.appwrite.io/v1/storage/buckets/6954052f00084044b871/files/6a061ad2000280965062/view?project=693e8acd001582e2562a';
 const LOGO_URL  = 'https://fra.cloud.appwrite.io/v1/storage/buckets/6954052f00084044b871/files/69dbffe2001ba1573ec1/view?project=693e8acd001582e2562a';
 const LEVEL_URL = 'https://fra.cloud.appwrite.io/v1/storage/buckets/6954052f00084044b871/files/69ad7bca0038fd466281/view?project=693e8acd001582e2562a';
@@ -165,8 +161,6 @@ const QuoteHome = ({
                         {/* ══ MIDDLE: quote + author signature ══ */}
                         <div className="qc-middle">
                             <div className="qc-quote-block">
-                                <span className="qc-quote-icon qc-quote-icon-left">{QUOTE_ICON_LEFT}</span>
-                                <span className="qc-quote-icon qc-quote-icon-right">{QUOTE_ICON_RIGHT}</span>
                                 <p className={`qc-quote-text${(quote.text?.length ?? 0) > 110 ? ' qc-quote-text--long' : ''}`}>{quote.text}</p>
                             </div>
                         </div>
