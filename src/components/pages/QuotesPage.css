@@ -23,8 +23,8 @@
     color: rgb(230, 175, 90);
 }
 
-/* Author name on a quote thumbnail: same signature-and-gold look as the
-   author on the opened quote card (QuoteHome .qc-author-name). */
+/* Author name on a quote thumbnail: the same signature-and-gold look as the
+   author on CardHome (.pm-agent-name) and on the opened quote card. */
 .hp-hashtag-name.qp-author-name {
     font-family: 'GoldenSignature', cursive;
     font-size: 30px;
@@ -37,11 +37,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
     padding: 4px 2px 6px;
-    background: linear-gradient(180deg, rgb(255,232,160) 0%, rgb(242,196,96) 42%, rgb(200,144,44) 62%, rgb(234,186,92) 100%);
+    background: linear-gradient(135deg,
+        rgb(246,207,129), rgb(201,151,44), rgb(246,207,129)
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    filter: drop-shadow(0 1px 0 rgba(80,48,0,0.95)) drop-shadow(0 2px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(0,0,0,0.6));
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.7));
 }
 @media (max-width: 640px) {
     .hp-hashtag-name.qp-author-name { font-size: 24px; }
